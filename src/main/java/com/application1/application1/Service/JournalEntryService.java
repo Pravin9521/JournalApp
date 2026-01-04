@@ -3,6 +3,7 @@ package com.application1.application1.Service;
 import com.application1.application1.Entity.JournalEntryNew;
 import com.application1.application1.Entity.User;
 import com.application1.application1.Repository.JournalEntryRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.bson.types.ObjectId;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -13,6 +14,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Component
+@Slf4j
 public class JournalEntryService {
 
     @Autowired
@@ -31,7 +33,7 @@ public class JournalEntryService {
             userInDB.getJournal_entries().add(saved);
             userService.saveUser(userInDB);
         }catch(Exception e){
-            System.out.println(e);
+            log.error("Error : ",e);
             throw new RuntimeException("There is the error in saving entry");
         }
 
